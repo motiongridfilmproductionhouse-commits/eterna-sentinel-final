@@ -1,0 +1,476 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-glow: var(--brand-glow);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Premium enterprise — light command center (Eterna) */
+:root {
+  --radius: 1rem;
+
+  /* Light layered surfaces */
+  --background: #f4f6fa;
+  --foreground: #0a1220;
+  --surface-1: #ffffff;
+  --surface-2: #eef1f7;
+
+  /* Cards */
+  --card: #ffffff;
+  --card-foreground: #0a1220;
+  --popover: #ffffff;
+  --popover-foreground: #0a1220;
+
+  /* Brand — Eterna blue */
+  --primary: #1e7bff;
+  --primary-foreground: #ffffff;
+  --brand: #1e7bff;
+  --brand-2: #1769ff;
+  --brand-glow: #3d9bff;
+
+  --secondary: #eef1f7;
+  --secondary-foreground: #0a1220;
+  --muted: #f1f4f9;
+  --muted-foreground: #5a6b85;
+  --accent: #e8eef9;
+  --accent-foreground: #0a1220;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(15, 27, 51, 0.08);
+  --input: #ffffff;
+  --ring: #1e7bff;
+
+  /* Sidebar stays deep navy for contrast */
+  --sidebar: #0a1526;
+  --sidebar-foreground: #a6b4d0;
+  --sidebar-primary: #1e7bff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(30, 123, 255, 0.14);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-ring: #1e7bff;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #1e7bff;
+
+  --gradient-brand: linear-gradient(135deg, #1769ff 0%, #3a8dff 100%);
+  --gradient-brand-glow: linear-gradient(135deg, #1e7bff, #3d9bff);
+  --gradient-bg:
+    radial-gradient(1200px 700px at 8% -10%, rgba(30, 123, 255, 0.08), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(61, 155, 255, 0.06), transparent 65%);
+  --gradient-surface: #ffffff;
+  --gradient-dark-card: linear-gradient(180deg, #0f1a2e 0%, #0a1526 100%);
+
+  --shadow-card: 0 1px 2px rgba(15, 27, 51, 0.04), 0 8px 24px -12px rgba(15, 27, 51, 0.1);
+  --shadow-elev: 0 2px 4px rgba(15, 27, 51, 0.04), 0 20px 48px -16px rgba(15, 27, 51, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(30, 123, 255, 0.25), 0 8px 24px -6px rgba(30, 123, 255, 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image: var(--gradient-bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  ::selection {
+    background: rgba(30, 123, 255, 0.25);
+    color: #0a1220;
+  }
+}
+
+@utility card-surface {
+  position: relative;
+  background: var(--gradient-surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+@utility card-hover {
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(30, 123, 255, 0.3);
+    box-shadow: var(--shadow-elev);
+  }
+}
+
+@utility card-dark {
+  position: relative;
+  background: var(--gradient-dark-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  color: #ffffff;
+  box-shadow: var(--shadow-elev);
+}
+
+@utility glass-surface {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+@utility text-gradient-brand {
+  background: var(--gradient-brand-glow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-primary {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility btn-primary-gradient {
+  background: var(--gradient-brand);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+  &:hover {
+    box-shadow:
+      0 0 24px -4px rgba(30, 123, 255, 0.6),
+      0 8px 20px -8px rgba(30, 123, 255, 0.5);
+    filter: brightness(1.05);
+  }
+}
+
+/* ============ Copyright Investigation Center — cyber UI ============ */
+
+@utility cyber-panel {
+  position: relative;
+  background: linear-gradient(160deg, rgba(9, 16, 34, 0.92), rgba(6, 11, 24, 0.88));
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 18px 45px -28px rgba(2, 8, 23, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+@utility cyber-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes cyberRadarSweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cyberRadarPing {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes cyberBlipHot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+}
+@keyframes cyberStreamIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes cyberAlertFlash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.35;
+  }
+  60% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+@keyframes cyberAlertCard {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes cyberSiren {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+}
+@keyframes cyberLockBeam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+@keyframes cyberNodePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    transform: scale(1.25);
+  }
+}
+@keyframes cyberLinkDash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes cyberNeonBorder {
+  0%,
+  100% {
+    border-color: rgba(56, 189, 248, 0.18);
+  }
+  50% {
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+}
+
+@utility cyber-radar-sweep {
+  background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.35), rgba(56, 189, 248, 0) 42%);
+  will-change: transform;
+  animation: cyberRadarSweep 3.2s linear infinite;
+}
+
+@utility cyber-radar-ping {
+  will-change: transform, opacity;
+  animation: cyberRadarPing 2.6s ease-out infinite;
+}
+
+@utility cyber-blip-hot {
+  will-change: box-shadow;
+  animation: cyberBlipHot 1.4s ease-out infinite;
+}
+
+@utility cyber-stream-row {
+  will-change: transform, opacity;
+  animation: cyberStreamIn 0.35s ease-out;
+}
+
+@utility cyber-alert-flash {
+  will-change: opacity;
+  animation: cyberAlertFlash 1.6s ease-out forwards;
+}
+
+@utility cyber-alert-card {
+  will-change: transform, opacity;
+  animation: cyberAlertCard 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility cyber-siren-ring {
+  will-change: transform, opacity;
+  animation: cyberSiren 1.1s ease-in-out infinite;
+}
+
+@utility cyber-lock-beam {
+  background: linear-gradient(
+    180deg,
+    rgba(239, 68, 68, 0),
+    rgba(239, 68, 68, 0.35),
+    rgba(239, 68, 68, 0)
+  );
+  will-change: transform, opacity;
+  animation: cyberLockBeam 2.4s linear infinite;
+}
+
+@utility cyber-node-pulse {
+  will-change: transform, box-shadow;
+  animation: cyberNodePulse 2s ease-out infinite;
+}
+
+@utility cyber-link-line {
+  animation: cyberLinkDash 1.6s linear infinite;
+}
+
+@utility cyber-neon-border {
+  animation: cyberNeonBorder 4s ease-in-out infinite;
+}
+
+/* Deepfake Identity Radar Animations */
+@keyframes identity-radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes identity-radar-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes identity-radar-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.identity-radar-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: identity-radar-spin 14s linear infinite;
+}
+
+.identity-radar-ring-reverse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: identity-radar-spin-reverse 20s linear infinite;
+}
+
+.identity-radar-running .identity-radar-ring {
+  animation-duration: 4s;
+}
+
+.identity-radar-running .identity-radar-ring-reverse {
+  animation-duration: 7s;
+}
+
+.identity-radar-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: identity-radar-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber-radar-sweep,
+  .cyber-radar-ping,
+  .cyber-blip-hot,
+  .cyber-stream-row,
+  .cyber-alert-flash,
+  .cyber-alert-card,
+  .cyber-siren-ring,
+  .cyber-lock-beam,
+  .cyber-node-pulse,
+  .cyber-link-line,
+  .cyber-neon-border,
+  .identity-radar-ring,
+  .identity-radar-ring-reverse,
+  .identity-radar-pulse {
+    animation: none !important;
+  }
+}
